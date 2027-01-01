@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shopping cart and WhatsApp order builder — Exclusive Portfolio Demo." />
+  <title>Shopping Cart | Exclusive Demo</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Use code <strong>SAVE10</strong> below for a 10% simulated discount.</span>
+        <a href="./products.html" class="announcement-link">Keep Shopping</a>
+      </p>
+      <span class="footer-text" style="margin:0;">No real payment is processed</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Shop</a>
+        <a href="./index.html#flash-sales" class="nav-link">Flash Sales</a>
+        <a href="./wishlist.html" class="nav-link">Wishlist</a>
+        <a href="./cart.html" class="nav-link is-active">Cart</a>
+      </nav>
+
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input
+            id="global-search-input"
+            type="search"
+            class="search-input"
+            placeholder="What are you looking for?"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
+
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link">Shop All Products</a>
+      <a href="./index.html#flash-sales" class="nav-link">Flash Sales</a>
+      <a href="./wishlist.html" class="nav-link">Wishlist</a>
+      <a href="./cart.html" class="nav-link is-active">Cart</a>
+    </nav>
+  </header>
+
+  <main class="container page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cart</span>
+    </nav>
+
+    <h1 class="page-title">Shopping Cart</h1>
+
+    <!-- Demo Order Receipt (shown immediately after placing an order) -->
+    <section id="demo-order-receipt" class="receipt-card" hidden>
+      <div class="receipt-header">
+        <div>
+          <span class="demo-pill">Simulated Receipt</span>
+          <h2 id="receipt-title">Demo Order Confirmed</h2>
+          <p id="receipt-meta" class="page-subtitle"></p>
+        </div>
+        <a id="receipt-whatsapp-link" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+          Send Receipt via WhatsApp
+        </a>
+      </div>
+      <div id="receipt-items" class="receipt-items"></div>
+      <div id="receipt-totals" class="receipt-totals"></div>
+      <div class="receipt-actions">
+        <a href="./products.html" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    </section>
+
+    <!-- Empty Cart State -->
+    <section id="cart-empty-state" class="empty-panel" hidden>
+      <h2>Your cart is currently empty</h2>
+      <p>Browse our catalog or move saved items from your wishlist to test checkout and WhatsApp order formatting.</p>
+      <div class="empty-actions">
+        <a href="./products.html" class="btn btn-primary">Browse Catalog</a>
+        <a href="./wishlist.html" class="btn btn-outline">Open Wishlist</a>
+      </div>
+    </section>
+
+    <!-- Active Cart Table & Checkout -->
+    <section id="cart-content" class="cart-layout" hidden>
+      <div>
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cart-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-toolbar">
+          <a href="./products.html" class="btn btn-outline">Return To Shop</a>
+          <button type="button" id="clear-cart-btn" class="btn btn-outline">Clear Cart</button>
+        </div>
+      </div>
+
+      <aside class="cart-summary-panel" aria-label="Order summary and checkout">
+        <h2>Order Summary</h2>
+
+        <form id="promo-form" class="promo-form" novalidate>
+          <label for="promo-code-input" class="sr-only">Promo code</label>
+          <input id="promo-code-input" type="text" class="input-control" placeholder="Promo code (try SAVE10)" autocomplete="off" />
+          <button type="submit" id="apply-promo-btn" class="btn btn-dark">Apply</button>
+          <button type="button" id="remove-promo-btn" class="btn btn-outline btn-sm" hidden>Remove</button>
+        </form>
+        <p id="promo-feedback" class="promo-feedback" role="status"></p>
+
+        <div class="summary-lines">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong id="summary-subtotal">$0.00</strong>
+          </div>
+          <div id="summary-discount-row" class="summary-line summary-discount" hidden>
+            <span>Discount (SAVE10 — 10%)</span>
+            <strong id="summary-discount">-$0.00</strong>
+          </div>
+          <div class="summary-line">
+            <span>Shipping</span>
+            <span>Free (Demo)</span>
+          </div>
+          <div class="summary-line summary-total">
+            <span>Total</span>
+            <strong id="summary-total">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="checkout-details">
+          <h3>Customer Note (Optional for Demo)</h3>
+          <div class="field-group">
+            <label for="checkout-name" class="field-label">Full Name</label>
+            <input id="checkout-name" type="text" class="input-control" placeholder="e.g. Tariq Hassan" maxlength="60" />
+          </div>
+          <div class="field-group">
+            <label for="checkout-city" class="field-label">City / Area</label>
+            <input id="checkout-city" type="text" class="input-control" placeholder="e.g. Gaza" maxlength="60" />
+          </div>
+        </div>
+
+        <div class="checkout-actions">
+          <button type="button" id="place-demo-order-btn" class="btn btn-primary">
+            Place Demo Order
+          </button>
+          <a
+            id="whatsapp-order-btn"
+            href="https://wa.me/0000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-success"
+          >
+            Order via WhatsApp
+          </a>
+          <p id="whatsapp-demo-note" class="whatsapp-note"></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Past Demo Orders History -->
+    <section id="past-orders-section" class="past-orders-section" hidden>
+      <h2>Recent Demo Orders (Saved Locally)</h2>
+      <div id="past-orders-list" class="past-orders-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">
+          Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules. No real transactions or shipments occur.
+        </p>
+        <span class="demo-pill">Demo Storefront</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./products.html?filter=flash">Flash Sales</a></li>
+          <li><a href="./wishlist.html">Wishlist</a></li>
+          <li><a href="./cart.html">Shopping Cart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/pages/cart.js"></script>
+</body>
+</html>

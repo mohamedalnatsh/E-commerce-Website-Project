@@ -1,159 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact</title>
-    <link rel="icon" type="image/png" href="images/contact_logo.png" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="css/general/constant.css" />
-    <link rel="stylesheet" href="css/general/footer.css" />
-    <link rel="stylesheet" href="css/contact.css" />
-  </head>
-  <body>
-    <header>
-      <div class="logo">
-        <a href="#">Exclusive</a>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a class="active" href="contact.html">Contact</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="sign_up.html">Sign Up</a></li>
-        </ul>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Client-side demo contact form — Exclusive Portfolio Demo." />
+  <title>Contact Demo | Exclusive Demo</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Contact submissions are simulated locally in your browser.</span>
+      </p>
+      <a href="./products.html" class="announcement-link">Shop Now</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Shop</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link is-active">Contact</a>
+        <a href="./account.html" class="nav-link">Account</a>
       </nav>
-      <div class="info">
-        <div class="search">
-          <input type="text" placeholder="What are you looking for?" />
-        </div>
-        <a href="wishlist.html"><i class="fa-regular fa-heart icon"></i></a>
-        <a href="cart.html"><i class="fa-solid fa-cart-shopping icon"></i></a>
-        <a href="account.html"><i class="fa-regular fa-user icon"></i></a>
-      </div>
-    </header>
-    <hr />
-    <main class="contact-container">
-      <div class="contact-content">
-        <div class="contact-info-box">
-          <div class="contact-info">
-            <div class="info-item">
-              <div class="icon-circle">
-                <i class="fa-solid fa-phone-volume"></i>
-              </div>
-              <h4>Call To Us</h4>
-            </div>
-            <p>We are available 24/7, 7 days a week.</p>
-            <br />
-            <p>Phone: +880161112222</p>
-          </div>
-          <hr class="divider" />
-          <div class="contact-info">
-            <div class="info-item">
-              <div class="icon-circle">
-                <i class="fa-regular fa-envelope"></i>
-              </div>
-              <h4>Write To US</h4>
-            </div>
-            <p>Fill out our form and we will contact you within 24 hours.</p>
-            <br />
-            <p>Emails: customer@exclusive.com</p>
-            <p>Emails: support@exclusive.com</p>
-          </div>
-        </div>
-        <div class="contact-form-box">
-          <form class="contact-form">
-            <div class="form-row">
-              <div class="input-wrapper">
-                <input type="text" placeholder="Your Name" required />
-                <span class="required-star">*</span>
-              </div>
-              <div class="input-wrapper">
-                <input type="email" placeholder="Your Email" required />
-                <span class="required-star">*</span>
-              </div>
-              <div class="input-wrapper">
-                <input type="tel" placeholder="Your Phone" required />
-                <span class="required-star">*</span>
-              </div>
-            </div>
-            <textarea placeholder="Your Message" rows="6" required></textarea>
-            <div class="form-actions">
-              <button type="submit" class="btn-primary">Send Message</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </main>
-    <footer>
-      <div class="footer-container">
-        <div class="footer-column">
-          <h3>Exclusive</h3>
-          <h4>Subscribe</h4>
-          <p>Get 10% off your first order</p>
-          <div class="subscribe-box">
-            <input type="email" placeholder="Enter your email" />
-            <button><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
 
-        <div class="footer-column">
-          <h4>Support</h4>
-          <p>111 Bijoy sarani, Dhaka, <br />DH 1515, Bangladesh.</p>
-          <p>exclusive@gmail.com</p>
-          <p>+88015-88888-9999</p>
-        </div>
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input id="global-search-input" type="search" class="search-input" placeholder="What are you looking for?" autocomplete="off" />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
 
-        <div class="footer-column">
-          <h4>Account</h4>
-          <ul>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="#">Login / Register</a></li>
-            <li><a href="cart.html">Cart</a></li>
-            <li><a href="wishlist.html">Wishlist</a></li>
-            <li><a href="home.html">Shop</a></li>
-          </ul>
-        </div>
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
+        </a>
 
-        <div class="footer-column">
-          <h4>Quick Link</h4>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms Of Use</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
+        </a>
 
-        <div class="footer-column">
-          <h4>Download App</h4>
-          <p class="app-promo">Save $3 with App New User Only</p>
-          <div class="app-images">
-            <img
-              class="Google-Play-image"
-              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-              alt="Google Play"
-            />
-            <img
-              class="App-Store-image"
-              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-              alt="App Store"
-            />
-          </div>
-          <div class="social-icons">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-          </div>
-        </div>
+        <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; Copyright MOHAMMED AL-NATSHA. All right reserved</p>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link">Shop All Products</a>
+      <a href="./about.html" class="nav-link">About</a>
+      <a href="./contact.html" class="nav-link is-active">Contact</a>
+      <a href="./account.html" class="nav-link">Account</a>
+    </nav>
+  </header>
+
+  <main class="container page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Contact</span>
+    </nav>
+
+    <div class="page-header-bar">
+      <div>
+        <h1 class="page-title">Contact (Demo Form)</h1>
+        <p class="page-subtitle">Messages are stored locally in your browser to demonstrate validation and feedback—nothing is sent to a server.</p>
       </div>
-    </footer>
-  </body>
+    </div>
+
+    <div class="cart-layout">
+      <aside class="detail-perks" aria-label="Demo contact details">
+        <div class="perk-row">
+          <strong>Location</strong>
+          <span>Gaza, Palestine (Front-End Portfolio Demo)</span>
+        </div>
+        <div class="perk-row">
+          <strong>Developer Email</strong>
+          <span>mohamed.alnatsh@gmail.com</span>
+        </div>
+        <div class="perk-row">
+          <strong>WhatsApp Demo Placeholder</strong>
+          <span>0000000000 (placeholder used only for cart order formatting)</span>
+        </div>
+        <div class="perk-row">
+          <strong>GitHub &amp; Portfolio</strong>
+          <span>github.com/mohamedalnatsh</span>
+        </div>
+      </aside>
+
+      <section class="cart-summary-panel">
+        <h2>Send a Demo Message</h2>
+
+        <form id="contact-form" class="checkout-actions" novalidate>
+          <div class="field-group">
+            <label for="contact-name" class="field-label">Your Name</label>
+            <input id="contact-name" type="text" class="input-control" placeholder="Full name" required minlength="2" maxlength="60" />
+          </div>
+
+          <div class="field-group">
+            <label for="contact-email" class="field-label">Your Email</label>
+            <input id="contact-email" type="email" class="input-control" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="contact-subject" class="field-label">Subject</label>
+            <input id="contact-subject" type="text" class="input-control" placeholder="Inquiry topic" required minlength="3" maxlength="80" />
+          </div>
+
+          <div class="field-group">
+            <label for="contact-message" class="field-label">Message</label>
+            <textarea id="contact-message" class="input-control" rows="4" placeholder="Write at least 10 characters..." required minlength="10" maxlength="500"></textarea>
+          </div>
+
+          <p id="contact-error" class="promo-feedback is-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary">Save Demo Message Locally</button>
+        </form>
+
+        <div id="contact-receipt" class="receipt-card" hidden>
+          <span class="demo-pill">Saved Locally (Demo Only)</span>
+          <p id="contact-receipt-text" style="margin:8px 0 0;"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules.</p>
+        <span class="demo-pill">Demo Storefront</span>
+      </div>
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./about.html">About Demo</a></li>
+          <li><a href="./contact.html">Contact Demo</a></li>
+          <li><a href="./account.html">Demo Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.</div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { fetchCatalog } from './js/catalog.js';
+    import { initShell, showToast } from './js/ui-shell.js';
+
+    const CONTACT_KEY = 'store_v1_contact_messages';
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const subjectInput = document.getElementById('contact-subject');
+    const messageInput = document.getElementById('contact-message');
+    const errorEl = document.getElementById('contact-error');
+    const receiptEl = document.getElementById('contact-receipt');
+    const receiptTextEl = document.getElementById('contact-receipt-text');
+
+    fetchCatalog().then(initShell).catch(() => initShell([]));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      receiptEl.hidden = true;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value.trim();
+      const message = messageInput.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (name.length < 2) {
+        errorEl.textContent = 'Please enter your name (at least 2 characters).';
+        errorEl.hidden = false;
+        return;
+      }
+      if (!emailOk) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.hidden = false;
+        return;
+      }
+      if (subject.length < 3) {
+        errorEl.textContent = 'Please enter a subject (at least 3 characters).';
+        errorEl.hidden = false;
+        return;
+      }
+      if (message.length < 10) {
+        errorEl.textContent = 'Please enter a message of at least 10 characters.';
+        errorEl.hidden = false;
+        return;
+      }
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(CONTACT_KEY) || '[]');
+        const list = Array.isArray(existing) ? existing : [];
+        list.unshift({
+          id: `MSG-${Date.now().toString().slice(-5)}`,
+          name,
+          email,
+          subject,
+          message,
+          createdAt: new Date().toISOString(),
+        });
+        localStorage.setItem(CONTACT_KEY, JSON.stringify(list.slice(0, 10)));
+      } catch {
+        // Proceed with local receipt confirmation even if storage is restricted
+      }
+
+      receiptTextEl.textContent = `Demo message from ${name} (${email}) saved locally under "${subject}". No network request was sent.`;
+      receiptEl.hidden = false;
+      form.reset();
+      showToast('Demo message saved locally.', 'success');
+    });
+  </script>
+</body>
 </html>

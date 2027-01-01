@@ -1,171 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit Profile</title>
-    <link rel="icon" type="image/png" href="images/edit_icon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="css/general/constant.css" />
-    <link rel="stylesheet" href="css/general/footer.css" />
-    <link rel="stylesheet" href="css/account.css" />
-  </head>
-  <body>
-    <!-- Header Section -->
-    <header>
-      <div class="logo">
-        <a href="#">Exclusive</a>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="sign_up.html">Sign Up</a></li>
-        </ul>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demo account profile and local order history — Exclusive Portfolio Demo." />
+  <title>Demo Account | Exclusive Demo</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Demo account data and orders live only in your local browser storage.</span>
+      </p>
+      <a href="./products.html" class="announcement-link">Shop Now</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Shop</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+        <a href="./account.html" class="nav-link is-active">Account</a>
       </nav>
-      <div class="info">
-        <div class="search">
-          <input type="text" placeholder="What are you looking for?" />
-        </div>
-        <a href="wishlist.html">
-          <i class="fa-regular fa-heart icon"></i>
+
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input id="global-search-input" type="search" class="search-input" placeholder="What are you looking for?" autocomplete="off" />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
+
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
         </a>
-        <a href="cart.html">
-          <i class="fa-solid fa-cart-shopping icon"></i>
+
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
         </a>
-        <a href="account.html" class="profile-icon">
-          <i class="fa-regular fa-user"></i>
-        </a>
+
+        <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
       </div>
-    </header>
-    <hr />
-    <!-- Profile Section -->
-    <main class="profile-container">
-      <div class="profile-box">
-        <div class="profile-form-content">
-          <p class="form-title">Edit Your Profile</p>
+    </div>
 
-          <form class="edit-profile-form">
-            <div class="form-row">
-              <div class="input-group">
-                <label for="firstName">First Name</label>
-                <input type="text" id="firstName" placeholder="Md" />
-              </div>
-              <div class="input-group">
-                <label for="lastName">Last Name</label>
-                <input type="text" id="lastName" placeholder="Rimel" />
-              </div>
-            </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link">Shop All Products</a>
+      <a href="./about.html" class="nav-link">About</a>
+      <a href="./contact.html" class="nav-link">Contact</a>
+      <a href="./account.html" class="nav-link is-active">Account</a>
+    </nav>
+  </header>
 
-            <div class="form-row">
-              <div class="input-group">
-                <label for="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  placeholder="example@gmail.com"
-                />
-              </div>
-              <div class="input-group">
-                <label for="address">Address</label>
-                <input
-                  type="text"
-                  id="address"
-                  placeholder="Kingston, 5236, United State"
-                />
-              </div>
-            </div>
-
-            <h3 class="password-title">Password Changes</h3>
-            <div class="input-group">
-              <input type="password" placeholder="Current Password" />
-            </div>
-            <div class="input-group">
-              <input type="password" placeholder="New Password" />
-            </div>
-            <div class="input-group">
-              <input type="password" placeholder="Confirm New Password" />
-            </div>
-          </form>
-
-          <div class="form-actions">
-            <a href="#" class="btn-cancel">Cancel</a>
-            <button type="submit" class="btn-primary">Save Changes</button>
-          </div>
-        </div>
+  <main class="container auth-shell">
+    <section id="account-guest-state" class="account-guest-card" hidden>
+      <span class="demo-pill">Demo Session Inactive</span>
+      <h1>You are not signed in to a demo account</h1>
+      <p>Sign in or register locally to preview the profile view and saved demo order history.</p>
+      <div class="account-guest-actions">
+        <a href="./login.html" class="btn btn-primary">Demo Sign In</a>
+        <a href="./sign_up.html" class="btn btn-outline">Create Demo Account</a>
       </div>
-    </main>
-    <!-- Footer Section -->
-    <footer>
-      <div class="footer-container">
-        <div class="footer-column">
-          <h3>Exclusive</h3>
-          <h4>Subscribe</h4>
-          <p>Get 10% off your first order</p>
-          <div class="subscribe-box">
-            <input type="email" placeholder="Enter your email" />
-            <button><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+    </section>
 
-        <div class="footer-column">
-          <h4>Support</h4>
-          <p>111 Bijoy sarani, Dhaka, <br />DH 1515, Bangladesh.</p>
-          <p>exclusive@gmail.com</p>
-          <p>+88015-88888-9999</p>
+    <section id="account-profile-view" class="account-layout" hidden>
+      <aside class="account-profile-card">
+        <span class="demo-pill">Demo Profile</span>
+        <h1 id="account-user-name">Demo User</h1>
+        <p id="account-user-email" class="account-meta"></p>
+        <p id="account-signed-in-at" class="account-meta"></p>
+        <div class="account-quick-links">
+          <a href="./cart.html" class="btn btn-outline btn-sm">Open Cart</a>
+          <a href="./wishlist.html" class="btn btn-outline btn-sm">Open Wishlist</a>
         </div>
+        <button type="button" id="sign-out-btn" class="btn btn-dark">Sign Out</button>
+      </aside>
 
-        <div class="footer-column">
-          <h4>Account</h4>
-          <ul>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="login.html">Login / Register</a></li>
-            <li><a href="cart.html">Cart</a></li>
-            <li><a href="wishlist.html">Wishlist</a></li>
-            <li><a href="home.html">Shop</a></li>
-          </ul>
+      <section class="account-orders-panel" aria-label="Demo order history">
+        <div class="account-orders-header">
+          <h2>Demo Order History</h2>
+          <span id="account-orders-count" class="account-meta">0 orders</span>
         </div>
+        <div id="account-orders-list" class="order-history-list"></div>
+      </section>
+    </section>
+  </main>
 
-        <div class="footer-column">
-          <h4>Quick Link</h4>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms Of Use</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Download App</h4>
-          <p class="app-promo">Save $3 with App New User Only</p>
-          <div class="app-images">
-            <img
-              class="Google-Play-image"
-              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-              alt="Google Play"
-            />
-            <img
-              class="App-Store-image"
-              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-              alt="App Store"
-            />
-          </div>
-          <div class="social-icons">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-          </div>
-        </div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules.</p>
+        <span class="demo-pill">Demo Storefront</span>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; Copyright MOHAMMED AL-NATSHA. All right reserved</p>
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
       </div>
-    </footer>
-  </body>
+      <div>
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./about.html">About Demo</a></li>
+          <li><a href="./contact.html">Contact Demo</a></li>
+          <li><a href="./account.html">Demo Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.</div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/pages/account.js"></script>
+</body>
 </html>
