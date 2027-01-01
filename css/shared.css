@@ -990,3 +990,14 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Header account entry: visible Login / Sign Up, hidden on small screens where the drawer carries them */
+.header-auth-link {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .header-actions .header-auth-link {
+    display: none;
+  }
+}
