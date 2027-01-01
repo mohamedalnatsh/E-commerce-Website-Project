@@ -1,254 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About</title>
-    <link rel="stylesheet" href="css/general/constant.css" />
-    <link rel="stylesheet" href="css/about.css" />
-    <link rel="stylesheet" href="css/general/footer.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="icon" type="image/png" href="images/about_icon.png" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
-      rel="stylesheet"
-    />
-  </head>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About the Exclusive front-end storefront portfolio demo." />
+  <title>About This Demo | Exclusive Demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Use code <strong>SAVE10</strong> in your cart for a 10% simulated discount.</span>
+        <a href="./products.html" class="announcement-link">Shop Now</a>
+      </p>
+      <span class="footer-text" style="margin:0;">No real payment is processed</span>
+    </div>
+  </div>
 
-  <body>
-    <!-- Header -->
-    <header class="">
-      <div class="logo"><a href="home.html">Exclusive</a></div>
-      <nav>
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a class="active" href="about.html">About</a></li>
-          <li><a href="sign_up.html">Sign Up</a></li>
-        </ul>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Shop</a>
+        <a href="./about.html" class="nav-link is-active">About</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+        <a href="./account.html" class="nav-link">Account</a>
       </nav>
 
-      <div class="info">
-        <div class="search">
-          <input type="text" placeholder="What are you looking for?" />
-        </div>
-        <a href="wishlist.html"><i class="fa-regular fa-heart icon"></i></a>
-        <a href="cart.html"><i class="fa-solid fa-cart-shopping icon"></i></a>
-        <a href="account.html"><i class="fa-regular fa-user icon"></i></a>
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input id="global-search-input" type="search" class="search-input" placeholder="What are you looking for?" autocomplete="off" />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
+
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
       </div>
-    </header>
+    </div>
 
-    <hr />
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link">Shop All Products</a>
+      <a href="./about.html" class="nav-link is-active">About</a>
+      <a href="./contact.html" class="nav-link">Contact</a>
+      <a href="./account.html" class="nav-link">Account</a>
+    </nav>
+  </header>
 
-    <!-- Our Story Section -->
-    <section class="our-story">
-      <div class="head">
-        <span><a href="home.html">Home</a> </span> <span>/ </span>About
+  <main class="container page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">About</span>
+    </nav>
+
+    <section class="detail-grid">
+      <div class="detail-info">
+        <span class="demo-pill" style="align-self:flex-start;">Front-End Portfolio Project</span>
+        <h1 class="detail-title">About This Storefront Demo</h1>
+        <p class="detail-description">
+          This project started as a static multi-page layout exercise with a login wall at the entry point and no JavaScript interactivity. It was rebuilt into a complete, zero-dependency front-end storefront demo to showcase real e-commerce UI state without a backend.
+        </p>
+        <p class="detail-description">
+          No real company, payment gateway, or shipping logistics exist behind this storefront. All product listings are loaded from a local JSON file, and user actions persist strictly inside the visitor’s browser via <code>localStorage</code>.
+        </p>
+        <div class="detail-perks">
+          <div class="perk-row">
+            <strong>What Was Built</strong>
+            <span>JSON-driven product catalog, query-string filtering &amp; sorting, stock-clamped cart &amp; wishlist, SAVE10 promo calculation, WhatsApp order builder, and local demo auth.</span>
+          </div>
+          <div class="perk-row">
+            <strong>Technical Stack</strong>
+            <span>Plain HTML5, CSS3 (design tokens + logical properties), and native ES Modules with XSS-safe DOM creation (<code>textContent</code> only) and zero build tools.</span>
+          </div>
+          <div class="perk-row">
+            <strong>Developer</strong>
+            <span>Built by Mohamed Abdalnabi (Al-Natsha) in Gaza, Palestine.</span>
+          </div>
+        </div>
       </div>
 
-      <div class="story">
-        <div class="info">
-          <h2>Our Story</h2>
-          <p>
-            Launched in 2015, Exclusive is South Asia's premier online shopping
-            marketplace with an active presence in Bangladesh. Supported by a
-            wide range of tailored marketing, data, and service solutions,
-            Exclusive has 10,500 sellers and 300 brands and serves 3 million
-            customers across the region.
-          </p>
-          <p>
-            Exclusive has more than 1 million products to offer, growing very
-            fast. Exclusive offers a diverse assortment in categories ranging
-            from consumer goods to lifestyle products.
-          </p>
-        </div>
-
-        <div class="image">
-          <img width="700px" src="images/story.jpg" alt="Exclusive Story" />
-        </div>
+      <div class="detail-stage">
+        <img src="./images/women.png" alt="Storefront demo illustration" class="detail-main-img" />
       </div>
     </section>
 
-    <!-- Statistics Section -->
-    <section class="stats">
-      <div class="stat-card">
-        <div class="icon"><i class="fas fa-store"></i></div>
-        <h3>10.5k</h3>
-        <p>Sellers active on our site</p>
-      </div>
+    <section class="services-grid" aria-label="Technical highlights">
+      <article class="service-item">
+        <div class="service-icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m16 18 6-6-6-6" />
+            <path d="m8 6-6 6 6 6" />
+          </svg>
+        </div>
+        <h3>Zero Frameworks</h3>
+        <p>Modular vanilla ES Modules ready for GitHub Pages with relative paths</p>
+      </article>
 
-      <div class="stat-card">
-        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
-        <h3>33k</h3>
-        <p>Monthly Product Sale</p>
-      </div>
+      <article class="service-item">
+        <div class="service-icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M7 8h10" />
+            <path d="M7 12h6" />
+          </svg>
+        </div>
+        <h3>XSS-Safe Rendering</h3>
+        <p>Every data-driven string rendered safely via createElement and textContent</p>
+      </article>
 
-      <div class="stat-card">
-        <div class="icon"><i class="fas fa-shopping-bag"></i></div>
-        <h3>45.5k</h3>
-        <p>Customers active on our site</p>
-      </div>
-
-      <div class="stat-card">
-        <div class="icon"><i class="fas fa-sack-dollar"></i></div>
-        <h3>25k</h3>
-        <p>Annual gross sale on our site</p>
-      </div>
+      <article class="service-item">
+        <div class="service-icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </div>
+        <h3>Practical Small-Shop Flow</h3>
+        <p>Includes a WhatsApp order message generator alongside local demo receipts</p>
+      </article>
     </section>
+  </main>
 
-    <!-- Team Section -->
-    <section class="team">
-      <div class="team-grid">
-        <!-- Card 1 -->
-        <article class="member-card">
-          <div class="image">
-            <img src="images/m1.png" alt="Member 1" />
-          </div>
-          <h3 class="name">Will Smith</h3>
-          <p class="role">Product Designer</p>
-          <div class="social">
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="member-card">
-          <div class="image">
-            <img src="images/m2.png" alt="Member 2" />
-          </div>
-          <h3 class="name">Tom Cruise</h3>
-          <p class="role">Founder &amp; Chairman</p>
-          <div class="social">
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="member-card">
-          <div class="image">
-            <img src="images/m3.png" alt="Member 3" />
-          </div>
-          <h3 class="name">Emma Watson</h3>
-          <p class="role">Managing Director</p>
-          <div class="social">
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </article>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules.</p>
+        <span class="demo-pill">Demo Storefront</span>
       </div>
-
-      <!-- dots -->
-      <div class="dots">
-        <span></span>
-        <span></span>
-        <span class="active"></span>
-        <span></span>
-        <span></span>
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
       </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features">
-      <div class="feature">
-        <div class="icon-circle">
-          <i class="fas fa-truck"></i>
-        </div>
-        <h3>FREE AND FAST DELIVERY</h3>
-        <p>Free delivery for all orders over $140</p>
+      <div>
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./about.html">About Demo</a></li>
+          <li><a href="./contact.html">Contact Demo</a></li>
+          <li><a href="./account.html">Demo Account</a></li>
+        </ul>
       </div>
-
-      <div class="feature">
-        <div class="icon-circle">
-          <i class="fas fa-headset"></i>
-        </div>
-        <h3>24/7 CUSTOMER SERVICE</h3>
-        <p>Friendly 24/7 customer support</p>
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
       </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.</div>
+    </div>
+  </footer>
 
-      <div class="feature">
-        <div class="icon-circle">
-          <i class="fas fa-shield-alt"></i>
-        </div>
-        <h3>MONEY BACK GUARANTEE</h3>
-        <p>We return money within 30 days</p>
-      </div>
-    </section>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Footer -->
-    <footer>
-      <div class="footer-container">
-        <div class="footer-column">
-          <h3>Exclusive</h3>
-          <h4>Subscribe</h4>
-          <p>Get 10% off your first order</p>
-          <div class="subscribe-box">
-            <input type="email" placeholder="Enter your email" />
-            <button><i class="fa-solid fa-paper-plane"></i></button>
-          </div>
-        </div>
+  <script type="module">
+    import { fetchCatalog } from './js/catalog.js';
+    import { initShell } from './js/ui-shell.js';
 
-        <div class="footer-column">
-          <h4>Support</h4>
-          <p>111 Bijoy sarani, Dhaka, <br />DH 1515, Bangladesh.</p>
-          <p>exclusive@gmail.com</p>
-          <p>+88015-88888-9999</p>
-        </div>
-
-        <div class="footer-column">
-          <h4>Account</h4>
-          <ul>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="login.html">Login / Register</a></li>
-            <li><a href="cart.html">Cart</a></li>
-            <li><a href="wishlist.html">Wishlist</a></li>
-            <li><a href="home.html">Shop</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Quick Link</h4>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms Of Use</a></li>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Download App</h4>
-          <p class="app-promo">Save $3 with App New User Only</p>
-          <div class="app-images">
-            <img
-              class="Google-Play-image"
-              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-              alt="Google Play"
-            />
-            <img
-              class="App-Store-image"
-              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-              alt="App Store"
-            />
-          </div>
-          <div class="social-icons">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; Copyright MOHAMMED AL-NATSHA 2022. All right reserved</p>
-      </div>
-    </footer>
-  </body>
+    fetchCatalog().then(initShell).catch(() => initShell([]));
+  </script>
+</body>
 </html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Client-side demo sign-in for Exclusive Portfolio Demo." />
+  <title>Demo Sign In | Exclusive Demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body data-auth-page="login">
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Client-side demo authentication only — no server or real credentials.</span>
+      </p>
+      <a href="./index.html" class="announcement-link">Back to Store</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Shop</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+        <a href="./account.html" class="nav-link">Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input id="global-search-input" type="search" class="search-input" placeholder="What are you looking for?" autocomplete="off" />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
+
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link">Shop All Products</a>
+      <a href="./about.html" class="nav-link">About</a>
+      <a href="./contact.html" class="nav-link">Contact</a>
+      <a href="./account.html" class="nav-link">Account</a>
+    </nav>
+  </header>
+
+  <main class="container auth-shell">
+    <div class="auth-grid">
+      <section class="auth-visual-card" aria-label="Demo notice">
+        <span class="demo-pill">Client-Side Demo Auth</span>
+        <h1>Sign in to view your demo orders</h1>
+        <p>
+          This form validates locally in your browser and sets a session flag under <code>localStorage.demoUser</code>. No network request is made and no password is ever saved.
+        </p>
+        <img src="./images/phone.png" alt="Mobile shopping showcase" class="auth-visual-img" />
+      </section>
+
+      <section class="auth-card">
+        <div id="auth-session-banner" class="auth-session-banner" hidden></div>
+
+        <h2>Log in to Exclusive</h2>
+        <p class="auth-subtitle">Enter any valid email and a 6+ character demo password.</p>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="login-email" class="field-label">Email Address</label>
+            <input id="login-email" type="email" class="input-control" placeholder="demo@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="field-group">
+            <label for="login-password" class="field-label">Password (min 6 chars, never stored)</label>
+            <input id="login-password" type="password" class="input-control" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password" />
+          </div>
+
+          <div id="auth-error-box" class="auth-error-box" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary">Demo Sign In</button>
+        </form>
+
+        <p class="auth-switch-link">
+          Do not have a demo account?
+          <a href="./sign_up.html">Create Demo Account</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules.</p>
+        <span class="demo-pill">Demo Storefront</span>
+      </div>
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Pages</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./about.html">About Demo</a></li>
+          <li><a href="./contact.html">Contact Demo</a></li>
+          <li><a href="./account.html">Demo Account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.</div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/pages/auth.js"></script>
+</body>
+</html>

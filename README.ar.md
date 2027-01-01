@@ -1,97 +1,67 @@
-# إكسكلوسيف | واجهة متجر إلكتروني
+[English](./README.md)
 
-<div dir="ltr">
+# Exclusive — متجر إلكتروني تفاعلي (عرض تعريفي للأعمال)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![Font Awesome](https://img.shields.io/badge/Font%20Awesome-528DD7?style=flat-square&logo=fontawesome&logoColor=white) ![Live Demo](https://img.shields.io/badge/Live%20Demo-2F855A?style=flat-square&logo=githubpages&logoColor=white)
+متجر واجهات تفاعلي بدون أي مكتبات، مبني بـ**HTML5** و**CSS3** وجافاسكربت عادي بموديولات ES، وجاهز للنشر على GitHub Pages.
 
-</div>
-
-🌐 [English](README.md)
-
-واجهة متجر إلكتروني متعددة الصفحات: تسجيل الدخول، وصفحة رئيسية بعروض سريعة وتصنيفات، مع صفحات السلة والمفضلة والحساب ومن نحن والتواصل.
-
-**[افتح النسخة الحية](https://mohamedalnatsh.github.io/E-commerce-Website-Project/)**
+> **تنبيه:** هذا عرض للواجهة فقط. ما في مدفوعات حقيقية ولا حسابات ولا شحن، وكل البيانات محفوظة في متصفحك إنت.
 
 ---
 
-## نظرة عامة
+## الصفحات
 
-واجهة متجر كاملة بـ HTML وCSS فقط. تغطي الصفحات رحلة العميل كاملة: تسجيل الدخول، والتصفح في الصفحة الرئيسية ببانر قسيمة وعروض سريعة وقائمة تصنيفات، ثم السلة والمفضلة والحساب ومن نحن والتواصل. هي دراسة للواجهة الأمامية: الصفحات مترابطة ومنسّقة، لكن لا شيء موصول بسلة أو بخلفية.
+- `index.html` — الرئيسية: شريط إعلان، بحث مباشر، تصفح بالتصنيفات، عروض فلاش مع عدّاد حتى منتصف الليل، الأكثر مبيعاً، واستكشف المنتجات.
+- `products.html` — الكتالوج الكامل مع حالة في الرابط (`?category=` و`?filter=flash|best` و`?q=`)، وفلتر أقصى سعر، وفلتر المتوفر، وترتيب.
+- `product.html` — تفاصيل المنتج (`?id=...`) مع معرض صورة، ألوان، عدّاد كمية محدود بالمخزون، إضافة للمفضلة، ومنتجات مشابهة.
+- `cart.html` — جدول السلة، تعديل الكميات، كود الخصم **`SAVE10`** (خصم 10% من المجموع الفرعي)، إيصال طلب تجريبي، وزر **اطلب عبر واتساب** يبني رسالة الطلب.
+- `wishlist.html` — المنتجات المحفوظة مع نقل للسلة بضغطة أو نقل الكل.
+- `login.html` و`sign_up.html` و`account.html` — جلسة تجريبية على المتصفح (`localStorage.demoUser`) وسجل الطلبات التجريبية.
+- `about.html` و`contact.html` — شرح المشروع، ونموذج تواصل يحفظ الرسالة محلياً بدل ما يبعتها لأي مكان.
 
-## المميزات
+## التشغيل
 
-- **الصفحة الرئيسية** (`home.html`): بانر قسيمة، شبكة عروض سريعة بعدّادات وتقييمات، صف تصنيفات، وشريط منتجات.
-- **صفحات الدخول**: `index.html` لتسجيل الدخول و`sign_up.html` لإنشاء حساب.
-- **صفحات التسوّق**: `cart.html` و`wishlist.html` و`account.html`.
-- **صفحات المعلومات**: `about.html` و`contact.html` مع تنسيق نموذج التواصل.
-- **ملفات تنسيق لكل صفحة**: `constant.css` و`footer.css` للهيكل المشترك، وملف لكل صفحة لما تبقى.
-- **لقطات شاشة** لكل صفحة في `screen_shouts/`.
-
-## التقنيات المستخدمة
-
-| المجال | التقنيات |
-| :--- | :--- |
-| البنية | HTML5 |
-| التنسيق | CSS3 |
-| الأيقونات | Font Awesome 6 وRemix Icon |
-| الاستضافة | GitHub Pages |
-
-## لقطات الشاشة
-
-| تسجيل الدخول | الرئيسية |
-| :---: | :---: |
-| ![تسجيل الدخول](screen_shouts/login.png) | ![الرئيسية](screen_shouts/home.png) |
-
-| من نحن | التواصل |
-| :---: | :---: |
-| ![من نحن](screen_shouts/about.png) | ![التواصل](screen_shouts/contact.png) |
-
-## التشغيل والإعداد
-
-لا خطوة بناء ولا مكتبات. استنسخ المستودع:
+ملفات ES Modules و`fetch('./data/products.json')` ما بتشتغل على `file://`، فشغّل خادم محلي:
 
 ```bash
-git clone https://github.com/mohamedalnatsh/E-commerce-Website-Project.git
-cd E-commerce-Website-Project
+python3 -m http.server 8000
 ```
 
-افتح `index.html` مباشرة، أو شغّل سيرفراً محلياً:
+وبعدها افتح <http://localhost:8000/>. بدون أي مكتبات وبدون خطوة بناء.
 
-```bash
-python -m http.server 8000
-```
-
-ثم افتح <http://localhost:8000>.
-
-## ملاحظات
-
-المتجر يبدأ من `index.html` (صفحة الدخول)، وصفحة التسوّق الأساسية هي `home.html`. لا يوجد JavaScript ولا خلفية بعد، فالسلة والمفضلة تخطيط فقط.
-
-## هيكل المشروع
+## بنية المشروع
 
 ```text
-E-commerce-Website-Project/
-├── index.html          # تسجيل الدخول
-├── sign_up.html
-├── home.html           # عروض سريعة وتصنيفات ومنتجات
-├── cart.html
-├── wishlist.html
-├── account.html
-├── about.html
-├── contact.html
-├── css/                # constant وfooter وhome وabout وaccount وcontact وsign_up
-├── images/             # صور المنتجات والبانرات
-└── screen_shouts/      # لقطات شاشة الصفحات
+.
+├── index.html, products.html, product.html, cart.html, wishlist.html
+├── login.html, sign_up.html, account.html, about.html, contact.html
+├── css/
+│   ├── tokens.css      متغيرات التصميم
+│   ├── shared.css      إعادة الضبط، الهيدر، الفوتر، الأزرار، البطاقات، النماذج
+│   ├── pages.css       الكتالوج والمنتج والسلة والمفضلة
+│   └── auth.css        الدخول والتسجيل والحساب
+├── data/products.json  12 منتجاً تجريبياً
+├── images/             صور المنتجات
+└── js/
+    ├── store.js        السلة والمفضلة والطلبات والمستخدم في localStorage
+    ├── catalog.js      تحميل وفحص data/products.json
+    ├── ui-shell.js     شارات الهيدر، البحث، التنبيهات، تنسيق المبالغ
+    └── pages/          home, products, product-detail, cart, wishlist, auth, account
 ```
 
-## المؤلف
+## كيف بيشتغل العرض
 
-**محمد عبد النبي (النتشة)**، مطوّر واجهات أمامية وبرمجيات.
+- **الحالة:** كل شي في `localStorage` على المفتاح `store_v1` — السلة والمفضلة والطلبات والمستخدم التجريبي. مسح بيانات الموقع بيرجّع المتجر لحالته الأولى.
+- **المخزون:** الكميات محدودة بمخزون المنتج، والمنتج اللي بيخلص بيظهر غير متوفر بدل ما يروح بالسالب.
+- **كود الخصم:** `SAVE10` بيخصم 10% من المجموع الفرعي وبيظهر كسطر مستقل في الإجماليات.
+- **الدفع عبر واتساب:** زر الطلب بيبني رابط `wa.me` من `WHATSAPP_DEMO_NUMBER` في `js/store.js`. هذي القيمة **بديل تجريبي وليست رقم هاتف حقيقي** — بدّلها برقمك قبل أي استخدام فعلي.
+- **تسجيل الدخول:** الجلسة شكلية. ما في كلمة سر تنفحص أو تنحفظ أو تنبعت، وما في حساب حقيقي في أي مكان.
 
-- GitHub: [@mohamedalnatsh](https://github.com/mohamedalnatsh)
-- الموقع الشخصي: [mohamedalnatsh.github.io/portfolio](https://mohamedalnatsh.github.io/portfolio/)
-- البريد: [mohamed.alnatsh@gmail.com](mailto:mohamed.alnatsh@gmail.com)
+## الحدود
+
+- بدون سيرفر، بدون دفع، بدون حسابات حقيقية، بدون بريد أو شحن.
+- بيانات المنتجات ملف JSON ثابت، فالمخزون بيتغير في متصفحك بس.
+- صور المنتجات من المشروع الأصلي وتُستخدم كصور مؤقتة.
 
 ## الترخيص
 
-المستودع لا يحتوي على ملف ترخيص. راجع المؤلف قبل إعادة استخدام الكود.
+مشروع شخصي لعرض الأعمال. اسأل قبل إعادة استخدام الاسم أو الهوية.

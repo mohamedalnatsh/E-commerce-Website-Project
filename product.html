@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Product detail view — Exclusive Portfolio Demo." />
+  <title>Product Details | Exclusive Demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p class="announcement-copy">
+        <span class="demo-pill">Portfolio Demo</span>
+        <span>Use code <strong>SAVE10</strong> in your cart for a 10% simulated discount.</span>
+        <a href="./products.html" class="announcement-link">Shop Now</a>
+      </p>
+      <span class="footer-text" style="margin:0;">No real payment is processed</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link">
+        <span>Exclusive</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link is-active">Shop</a>
+        <a href="./index.html#flash-sales" class="nav-link">Flash Sales</a>
+        <a href="./wishlist.html" class="nav-link">Wishlist</a>
+        <a href="./cart.html" class="nav-link">Cart</a>
+      </nav>
+
+      <div class="header-actions">
+        <form id="global-search-form" class="search-box" role="search">
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input
+            id="global-search-input"
+            type="search"
+            class="search-input"
+            placeholder="What are you looking for?"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <div id="global-search-dropdown" class="search-dropdown" hidden></div>
+        </form>
+
+        <a href="./wishlist.html" class="icon-link" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+          </svg>
+          <span id="wishlist-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <a href="./cart.html" class="icon-link" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H7" />
+          </svg>
+          <span id="cart-count-badge" class="icon-badge" hidden>0</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="./index.html" class="nav-link">Home</a>
+      <a href="./products.html" class="nav-link is-active">Shop All Products</a>
+      <a href="./index.html#flash-sales" class="nav-link">Flash Sales</a>
+      <a href="./wishlist.html" class="nav-link">Wishlist</a>
+      <a href="./cart.html" class="nav-link">Cart</a>
+    </nav>
+  </header>
+
+  <main class="container page-main">
+    <nav id="detail-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="./products.html">Shop</a>
+    </nav>
+
+    <section id="product-not-found" class="empty-panel" hidden>
+      <h1>Product Not Found</h1>
+      <p>We could not find the product you requested. It may have been removed or the link has an invalid ID.</p>
+      <a href="./products.html" class="btn btn-primary">Back to Catalog</a>
+    </section>
+
+    <section id="product-detail-view" hidden>
+      <div class="detail-grid">
+        <div class="detail-gallery">
+          <div id="detail-thumbs" class="detail-thumbs" aria-label="Product views"></div>
+          <div class="detail-stage">
+            <span id="detail-discount-badge" class="badge badge-discount detail-discount-badge" hidden></span>
+            <img id="detail-main-img" src="./images/hand_game.png" alt="" class="detail-main-img" />
+          </div>
+        </div>
+
+        <div class="detail-info">
+          <h1 id="detail-title" class="detail-title"></h1>
+
+          <div class="detail-meta-row">
+            <div id="detail-rating" class="product-rating-row"></div>
+            <span aria-hidden="true">|</span>
+            <span id="detail-stock-badge" class="stock-status"></span>
+          </div>
+
+          <div class="detail-price-row">
+            <strong id="detail-price" class="detail-price"></strong>
+            <span id="detail-original-price" class="price-original" hidden></span>
+          </div>
+
+          <p id="detail-description" class="detail-description"></p>
+
+          <hr class="detail-divider" />
+
+          <div class="detail-option-block">
+            <span class="field-label">Color / Variant:</span>
+            <div id="detail-colors" class="variant-row" role="radiogroup" aria-label="Select color"></div>
+          </div>
+
+          <div class="detail-purchase-row">
+            <div class="qty-box" aria-label="Quantity selector">
+              <button type="button" id="qty-minus-btn" class="qty-btn" aria-label="Decrease quantity">-</button>
+              <span id="qty-value" class="qty-display">1</span>
+              <button type="button" id="qty-plus-btn" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" id="detail-add-cart-btn" class="btn btn-primary detail-add-btn">
+              Add To Cart
+            </button>
+
+            <button type="button" id="detail-wishlist-btn" class="btn btn-outline detail-wish-btn" aria-pressed="false" aria-label="Toggle wishlist">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="detail-perks">
+            <div class="perk-row">
+              <strong>Demo Checkout &amp; WhatsApp Summary</strong>
+              <span>Place a simulated order or generate a WhatsApp order message from your cart.</span>
+            </div>
+            <div class="perk-row">
+              <strong>Stock-Protected Quantity</strong>
+              <span id="detail-stock-hint"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related-section">
+        <div class="section-eyebrow">Related Items</div>
+        <div class="section-header-row">
+          <h2 class="section-title">You Might Also Like</h2>
+        </div>
+        <div id="related-products-grid" class="products-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-heading">Exclusive (Portfolio Demo)</h3>
+        <p class="footer-text">
+          Interactive front-end e-commerce demo built with vanilla HTML, CSS, and ES Modules. No real transactions or shipments occur.
+        </p>
+        <span class="demo-pill">Demo Storefront</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Support &amp; Location</h3>
+        <p class="footer-text">Gaza, Palestine (Portfolio Demo)</p>
+        <p class="footer-text">mohamed.alnatsh@gmail.com</p>
+        <p class="footer-text">WhatsApp Checkout: Placeholder Demo Number</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="./products.html">All Products</a></li>
+          <li><a href="./products.html?filter=flash">Flash Sales</a></li>
+          <li><a href="./wishlist.html">Wishlist</a></li>
+          <li><a href="./cart.html">Shopping Cart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Developer</h3>
+        <ul class="footer-links">
+          <li><a href="https://mohamedalnatsh.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Website</a></li>
+          <li><a href="https://github.com/mohamedalnatsh" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; 2027 Mohamed Abdalnabi (Al-Natsha) — Front-End Storefront Portfolio Demo.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/pages/product-detail.js"></script>
+</body>
+</html>
